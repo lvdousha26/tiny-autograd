@@ -7,17 +7,17 @@
 #include "Tensor.h"
 
 // ---------------------------------------------------------------------------
-// Ò»´Î omp parallel ÇøÓòµÄÆô¶¯¿ªÏúÔÚ¼¸Ê®Î¢ÃëÁ¿¼¶£¨16 Ïß³ÌÊ±¸ü¹ó£©¡£
-// Ö»ÓÐ¼ÆËãÁ¿×ã¹»´óÊ±²ÅÖµµÃ¿ªÏß³Ì£º2 -> 1 µÄÏßÐÔ»Ø¹éÃ¿²½²Å¼¸Ê®´Î³Ë¼Ó£¬
-// È´ÒªÎªÇ°Ïò + Á½´¦·´Ïò¸÷¿ªÒ»´Î²¢ÐÐÇø£¬Êµ²â°Ñ 12 ÃëÈ«»¨ÔÚµ÷¶ÈÉÏ¡£
-// ÕâÀï°´¡¸Ã¿´Î²¢ÐÐµü´úµÄÊµ¼Ê³Ë¼ÓÊý¡¹ÉèãÐÖµ£¬Ð¡ÍøÂç×Ô¶¯ÍË»Ø´®ÐÐ¡£
+// Ò»ï¿½ï¿½ omp parallel ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¼ï¿½Ê®Î¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½16 ï¿½ß³ï¿½Ê±ï¿½ï¿½ï¿½ó£©¡ï¿½
+// Ö»ï¿½Ð¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ã¹»ï¿½ï¿½Ê±ï¿½ï¿½Öµï¿½Ã¿ï¿½ï¿½ß³Ì£ï¿½2 -> 1 ï¿½ï¿½ï¿½ï¿½ï¿½Ô»Ø¹ï¿½Ã¿ï¿½ï¿½ï¿½Å¼ï¿½Ê®ï¿½Î³Ë¼Ó£ï¿½
+// È´ÒªÎªÇ°ï¿½ï¿½ + ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ 12 ï¿½ï¿½È«ï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½ï¿½Ï¡ï¿½
+// ï¿½ï¿½ï¿½ï°´ï¿½ï¿½Ã¿ï¿½Î²ï¿½ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½Ê³Ë¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½Ë»Ø´ï¿½ï¿½Ð¡ï¿½
 // ---------------------------------------------------------------------------
 static inline bool worth_parallel(long long work)
 {
 	return work >= 1LL << 14;
 }
 
-// LayerNorm ·ÖÄ¸ÀïµÄÎÈ¶¨Ïî£¨Ç°ÏòºÍ·´Ïò±ØÐëÓÃÍ¬Ò»¸öÖµ£©
+// LayerNorm ï¿½ï¿½Ä¸ï¿½ï¿½ï¿½ï¿½È¶ï¿½ï¿½î£¨Ç°ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬Ò»ï¿½ï¿½Öµï¿½ï¿½
 static constexpr float kLayerNormEps = 1e-5f;
 Tensor::Tensor(int row_dim, int col_dim, bool require_grad)
 	: row_dimension(row_dim), col_dimension(col_dim), require_grad(require_grad)
@@ -39,7 +39,7 @@ Tensor::Tensor(int row_dim, int col_dim, bool require_grad)
 
 namespace
 {
-	// ¹ã²¥¹æÔò£ºÐÐÊýÎª 1 µÄÕÅÁ¿°´ÐÐ¸´ÓÃ£¨Æ«ÖÃ¡¢µ¥ÐÐÊäÈëµÈ£©
+	// ï¿½ã²¥ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îª 1 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¸ï¿½ï¿½Ã£ï¿½Æ«ï¿½Ã¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È£ï¿½
 	inline int row_of(int rows, int r)
 	{
 		return rows == 1 ? 0 : r;
@@ -99,7 +99,7 @@ void Tensor::backward_calculate_left_grad()
 		}
 		break;
 	case CalculateFun::MATRIX_MUL_VECTOR:
-		// ×ó²Ù×÷ÊýÊÇÈ¨ÖØ (out x in)£ºdW[i][j] += sum_r dY[r][i] * X[r][j]
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ (out x in)ï¿½ï¿½dW[i][j] += sum_r dY[r][i] * X[r][j]
 		{
 			const int in = left->col_dimension;
 #pragma omp parallel for schedule(static) if (worth_parallel(static_cast<long long>(col_dimension) * row_dimension * left->col_dimension))
@@ -237,7 +237,7 @@ void Tensor::backward_calculate_left_grad()
 		}
 		break;
 	case CalculateFun::VECTOR_GELU:
-		// d/dx = Phi(x) + x * phi(x)£¬Phi ÓÃ erf ±íÊ¾£¬phi Îª±ê×¼ÕýÌ¬ÃÜ¶È
+		// d/dx = Phi(x) + x * phi(x)ï¿½ï¿½Phi ï¿½ï¿½ erf ï¿½ï¿½Ê¾ï¿½ï¿½phi Îªï¿½ï¿½×¼ï¿½ï¿½Ì¬ï¿½Ü¶ï¿½
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			std::vector<float>& gl = left->grad[row_of(left->row_dimension, r)];
@@ -268,7 +268,7 @@ void Tensor::backward_calculate_left_grad()
 	case CalculateFun::LAYER_NORM:
 		// y = (x - mean) / sqrt(var + eps)
 		// dx_j = inv * ( g_j - mean(g) - xhat_j * mean(g . xhat) )
-		// xhat ¾ÍÊÇ±¾½ÚµãÇ°ÏòËã³öµÄ data£¬Ö±½Ó¸´ÓÃ
+		// xhat ï¿½ï¿½ï¿½Ç±ï¿½ï¿½Úµï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ dataï¿½ï¿½Ö±ï¿½Ó¸ï¿½ï¿½ï¿½
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			const std::vector<float>& x = left->data[row_of(left->row_dimension, r)];
@@ -303,7 +303,7 @@ void Tensor::backward_calculate_left_grad()
 		}
 		break;
 	case CalculateFun::TOPK:
-		// Ö»ÈÃ±»±£ÁôÏÂÀ´µÄÄÇ k ¸öÎ»ÖÃ°ÑÌÝ¶È´«»ØÈ¥
+		// Ö»ï¿½Ã±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ k ï¿½ï¿½Î»ï¿½Ã°ï¿½ï¿½Ý¶È´ï¿½ï¿½ï¿½È¥
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			std::vector<float>& gl = left->grad[row_of(left->row_dimension, r)];
@@ -379,8 +379,8 @@ void Tensor::backward_calculate_right_grad()
 		}
 		break;
 	case CalculateFun::MATRIX_MUL_VECTOR:
-		// ÓÒ²Ù×÷ÊýÊÇÊäÈë (B x in)£ºdX[r][j] += sum_i dY[r][i] * W[i][j]
-		// °´ i Íâ²ãÀÛ¼Óµ½ dX ÐÐÉÏ£ºÈ¨ÖØË³Ðò¶Á£¬dX ³£×¤»º´æ
+		// ï¿½Ò²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ (B x in)ï¿½ï¿½dX[r][j] += sum_i dY[r][i] * W[i][j]
+		// ï¿½ï¿½ i ï¿½ï¿½ï¿½ï¿½Û¼Óµï¿½ dX ï¿½ï¿½ï¿½Ï£ï¿½È¨ï¿½ï¿½Ë³ï¿½ï¿½ï¿½ï¿½ï¿½dX ï¿½ï¿½×¤ï¿½ï¿½ï¿½ï¿½
 		{
 			const int in = right->col_dimension;
 #pragma omp parallel for schedule(static) if (worth_parallel(static_cast<long long>(row_dimension) * col_dimension * right->col_dimension))
@@ -514,8 +514,8 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::MATRIX_MUL_VECTOR:
-		// È¨ÖØ (out x in) ³ËÒÔÊäÈë (B x in)£¬Êä³ö (B x out)
-		// i Íâ²ã£¨²¢ÐÐ£©¡¢r ÄÚ²ã£ºÒ»ÐÐÈ¨ÖØÖ»¶ÁÒ»´Î¾Í·þÎñÕû¸ö batch
+		// È¨ï¿½ï¿½ (out x in) ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ (B x in)ï¿½ï¿½ï¿½ï¿½ï¿½ (B x out)
+		// i ï¿½ï¿½ã£¨ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½r ï¿½Ú²ã£ºÒ»ï¿½ï¿½È¨ï¿½ï¿½Ö»ï¿½ï¿½Ò»ï¿½Î¾Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ batch
 		{
 			const int in = left->col_dimension;
 			const int rows = row_dimension;
@@ -559,7 +559,7 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::MATRIX_MUL_MATRIX:
-		// C = L(m x k) * R(k x n)£»°´ p Íâ²ã¸´ÓÃ L µÄÒ»¸öÔªËØ£¬Ð´Á¬Ðø
+		// C = L(m x k) * R(k x n)ï¿½ï¿½ï¿½ï¿½ p ï¿½ï¿½ã¸´ï¿½ï¿½ L ï¿½ï¿½Ò»ï¿½ï¿½Ôªï¿½Ø£ï¿½Ð´ï¿½ï¿½ï¿½ï¿½
 		{
 			const int m = row_dimension;
 			const int n = col_dimension;
@@ -594,7 +594,7 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::SOFTMAX:
-		// °´ÐÐ softmax£¬ÏÈ¼õÐÐ×î´óÖµ±£Ö¤ÊýÖµÎÈ¶¨
+		// ï¿½ï¿½ï¿½ï¿½ softmaxï¿½ï¿½ï¿½È¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½Ö¤ï¿½ï¿½Öµï¿½È¶ï¿½
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			const std::vector<float>& x = left->data[row_of(left->row_dimension, r)];
@@ -661,7 +661,7 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::VECTOR_GELU:
-		// ¾«È·ÐÎÊ½£º0.5 * x * (1 + erf(x / sqrt(2)))
+		// ï¿½ï¿½È·ï¿½ï¿½Ê½ï¿½ï¿½0.5 * x * (1 + erf(x / sqrt(2)))
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			const std::vector<float>& x = left->data[row_of(left->row_dimension, r)];
@@ -684,7 +684,7 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::LAYER_NORM:
-		// ÖðÐÐ¹éÒ»»¯£¬²»º¬¿ÉÑ§Ï°·ÂÉä£ºy = (x - mean) / sqrt(var + eps)
+		// ï¿½ï¿½ï¿½Ð¹ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ§Ï°ï¿½ï¿½ï¿½ä£ºy = (x - mean) / sqrt(var + eps)
 		for (int r = 0; r < row_dimension; ++r)
 		{
 			const std::vector<float>& x = left->data[row_of(left->row_dimension, r)];
@@ -708,7 +708,7 @@ void Tensor::forward_calculate_data()
 		}
 		break;
 	case CalculateFun::TOPK:
-		// ÖðÐÐ ReLU£¬È»ºóÖ»±£Áô×î´óµÄ k ¸ö£¨k ½èÓÃ alpha ×Ö¶Î£©
+		// ï¿½ï¿½ï¿½ï¿½ ReLUï¿½ï¿½È»ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ k ï¿½ï¿½ï¿½ï¿½k ï¿½ï¿½ï¿½ï¿½ alpha ï¿½Ö¶Î£ï¿½
 		{
 			const int k = std::max(1, std::min(static_cast<int>(alpha), col_dimension));
 			std::vector<int> order(col_dimension);
@@ -744,10 +744,18 @@ void Tensor::forward_calculate_data()
 		{
 			std::vector<float>& sm = left->soft_max_data[r];
 			const std::vector<float>& ld = left->data[r];
+			// Shift by the row maximum before exp(), exactly as SOFTMAX does.
+			// Without it, a logit above ~88 overflows float to inf, the
+			// normalisation becomes inf/inf and the loss turns into NaN.
+			float mx = ld[0];
+			for (int j = 1; j < classes; ++j)
+			{
+				mx = std::max(mx, ld[j]);
+			}
 			float sum = 0.0f;
 			for (int j = 0; j < classes; ++j)
 			{
-				sm[j] = std::exp(ld[j]);
+				sm[j] = std::exp(ld[j] - mx);
 				sum += sm[j];
 			}
 			for (int j = 0; j < classes; ++j)
