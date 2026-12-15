@@ -16,6 +16,7 @@ _baseline/
 
 # python package build artifacts
 python/tiny_autograd/*.dll
+python/tiny_autograd/*.so
 python/build/
 python/dist/
 python/*.egg-info/

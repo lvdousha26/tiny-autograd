@@ -7,13 +7,14 @@
 
 ```bash
 cd python
-pip install .            # 构建期调用 g++ 编出 tiny_autograd.dll
+pip install .            # 构建期调用 g++ 编出共享库
 # 或只编原生库，便于本地调试：
 python setup.py build_native
 ```
 
 依赖：`numpy`；编译需要 `g++`（默认取 PATH 里的，可用 `CXX=...` 覆盖）。
-编出来的 DLL 会连带 `libgomp-1.dll` / `libgcc_s_seh-1.dll` / `libwinpthread-1.dll` /
+Linux 上生成 `tiny_autograd.so`，运行时需要系统提供 `libgomp` 和 `libstdc++`。
+Windows 上的 `tiny_autograd.dll` 会连带 `libgomp-1.dll` / `libgcc_s_seh-1.dll` / `libwinpthread-1.dll` /
 `libdl.dll` 一起放进包里，所以安装后自包含。
 
 ## 用法

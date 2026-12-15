@@ -1,6 +1,6 @@
 """tiny_autograd —— 把 C++ 计算图引擎（Tensor / FCLayer / Net）暴露成 Python API。
 
-底层是同一份 C++ 源码编出来的 DLL，通过 C ABI + ctypes 调用，
+底层是同一份 C++ 源码编出来的共享库，通过 C ABI + ctypes 调用，
 不依赖 pybind11，也不需要 MSVC。
 """
 
@@ -14,16 +14,16 @@ _DIR = os.path.dirname(os.path.abspath(__file__))
 # libgomp / libgcc 是 OpenMP 与 C++ 运行时的依赖，随包一起分发
 for _dep in ("libdl.dll", "libwinpthread-1.dll", "libgcc_s_seh-1.dll", "libgomp-1.dll"):
     _p = os.path.join(_DIR, _dep)
-    if os.path.exists(_p):
+    if os.name == "nt" and os.path.exists(_p):
         try:
             ctypes.WinDLL(_p)
         except OSError:
             pass
 
-_LIB_PATH = os.path.join(_DIR, "tiny_autograd.dll")
+_LIB_PATH = os.path.join(_DIR, "tiny_autograd.dll" if os.name == "nt" else "tiny_autograd.so")
 if not os.path.exists(_LIB_PATH):  # pragma: no cover
     raise ImportError(
-        "找不到 tiny_autograd.dll，请先构建：python setup.py build_ext "
+        f"找不到 {_LIB_PATH}，请先构建：python setup.py build_native "
         "（或 pip install .）"
     )
 
